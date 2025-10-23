@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3rd Year Engineering Semester Plan</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F0F4F8;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+    </style>
+</head>
+<body class="text-[#212B36]">
+    
+    <div class="container mx-auto p-4 md:p-8 max-w-5xl">
+
+        <header class="text-center mb-12">
+            <h1 class="4xl md:text-5xl font-extrabold text-[#772D8B] mb-2">Mastering the Semester</h1>
+            <p class="text-lg text-gray-600">A Visual Breakdown of a 3rd Year Engineering Student's Weekly Plan</p>
+        </header>
+
+        <!-- STUDENT AND EXAM SCHEDULE SECTION -->
+        <section class="mb-10 bg-white rounded-lg shadow-xl p-6 border-t-4 border-[#772D8B]">
+            <div class="text-center mb-4">
+                <p class="text-xl font-bold text-[#212B36]">Student: Kena Atinafu</p>
+            </div>
+            <h3 class="text-2xl font-bold text-center text-[#F2545B] mb-4">Upcoming Exam Schedule</h3>
+            <div class="flex flex-col sm:flex-row justify-around space-y-4 sm:space-y-0 sm:space-x-4">
+                <div class="p-3 bg-gray-50 rounded-lg shadow-sm w-full sm:w-1/2">
+                    <p class="text-md font-semibold text-gray-700">Mid-Term Exam Period</p>
+                    <p class="text-lg font-extrabold text-[#F28F38]">Nov 15 - Nov 25, 2025</p>
+                </div>
+                <div class="p-3 bg-gray-50 rounded-lg shadow-sm w-full sm:w-1/2">
+                    <p class="text-md font-semibold text-gray-700">Final Exam Period</p>
+                    <p class="text-lg font-extrabold text-[#A62148]">Jan 5 - Jan 18, 2026</p>
+                </div>
+            </div>
+        </section>
+        <!-- END STUDENT AND EXAM SCHEDULE SECTION -->
+
+        <section class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center mb-16">
+            <div class="bg-white rounded-lg shadow-md p-6 text-center">
+                <p class="text-2xl font-semibold text-gray-700 mb-2">Total Academic Load</p>
+                <p class="text-7xl font-black text-[#00A6A6]">33</p>
+                <p class="text-2xl font-semibold text-gray-700 mt-2">ECTS Credits</p>
+            </div>
+            <div class="bg-white rounded-lg shadow-md p-6 text-center">
+                <p class="text-2xl font-semibold text-gray-700 mb-2">Total Weekly Commitment</p>
+                <p class="text-7xl font-black text-[#F2545B]">55+</p>
+                <p class="text-2xl font-semibold text-gray-700 mt-2">Hours of Work</p>
+            </div>
+        </section>
+
+        <section class="bg-white rounded-lg shadow-md p-6 mb-16">
+            <h2 class="text-3xl font-bold text-center mb-2 text-[#772D8B]">The Weekly Time Commitment</h2>
+            <p class="text-center text-gray-600 mb-8 max-w-2xl mx-auto">A successful week is about balance. Here is how the total 55+ hours are split between classes, dedicated study sessions, and essential personal time for rest and well-being.</p>
+            <div class="chart-container">
+                <canvas id="weeklyCommitmentChart"></canvas>
+            </div>
+        </section>
+
+        <section class="bg-white rounded-lg shadow-md p-6 mb-16">
+            <h2 class="text-3xl font-bold text-center mb-2 text-[#772D8B]">Academic Workload Distribution</h2>
+            <p class="text-center text-gray-600 mb-8 max-w-2xl mx-auto">Not all subjects require the same attention. This chart shows the planned evening study hours dedicated to each core course throughout the week, ensuring focus is placed where it's needed most.</p>
+            <div class="chart-container h-96 md:h-[450px] max-h-[500px] max-w-3xl">
+                <canvas id="workloadDistributionChart"></canvas>
+            </div>
+        </section>
+        
+        <section class="bg-white rounded-lg shadow-md p-6 mb-16 overflow-x-auto">
+            <h2 class="text-3xl font-bold text-center mb-2 text-[#772D8B]">Detailed Weekly Schedule</h2>
+            <p class="text-center text-gray-600 mb-8 max-w-2xl mx-auto">A hour-by-hour breakdown showing the integration of class time (Purple), self-study (Teal), and personal time (Orange).</p>
+            <div class="min-w-full">
+                <table class="w-full text-sm text-left text-gray-500 border-collapse">
+                    <thead class="text-xs uppercase text-white bg-[#772D8B]">
+                        <tr>
+                            <th scope="col" class="px-3 py-3 border-r border-[#9b5fb0]">Time Slot</th>
+                            <th scope="col" class="px-3 py-3 border-r border-[#9b5fb0]">Monday</th>
+                            <th scope="col" class="px-3 py-3 border-r border-[#9b5fb0]">Tuesday</th>
+                            <th scope="col" class="px-3 py-3 border-r border-[#9b5fb0]">Wednesday</th>
+                            <th scope="col" class="px-3 py-3 border-r border-[#9b5fb0]">Thursday</th>
+                            <th scope="col" class="px-3 py-3 border-r border-[#9b5fb0]">Friday</th>
+                            <th scope="col" class="px-3 py-3 border-r border-[#9b5fb0]">Saturday</th>
+                            <th scope="col" class="px-3 py-3">Sunday</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <!-- Classes Block (8:00 AM - 12:00 PM) -->
+                        <tr class="border-b border-gray-200">
+                            <th scope="row" class="px-3 py-2 font-semibold whitespace-nowrap bg-gray-100 text-gray-900 border-r">8:00 AM - 12:00 PM</th>
+                            <td class="px-3 py-2 text-center bg-[#772D8B]/20 text-[#772D8B] font-medium border-r">Classes/Labs</td>
+                            <td class="px-3 py-2 text-center bg-[#772D8B]/20 text-[#772D8B] font-medium border-r">Classes/Labs</td>
+                            <td class="px-3 py-2 text-center bg-[#772D8B]/20 text-[#772D8B] font-medium border-r">Classes</td>
+                            <td class="px-3 py-2 text-center bg-[#772D8B]/20 text-[#772D8B] font-medium border-r">Classes</td>
+                            <td class="px-3 py-2 text-center bg-[#772D8B]/20 text-[#772D8B] font-medium border-r">Classes</td>
+                            <td class="px-3 py-2 text-center bg-[#F28F38]/20 text-[#F28F38] font-medium border-r">Self-Care / Rest</td>
+                            <td class="px-3 py-2 text-center bg-[#F28F38]/20 text-[#F28F38] font-medium">Church / Reflection</td>
+                        </tr>
+                        <!-- Lunch/Break (12:00 PM - 2:00 PM) -->
+                        <tr class="border-b border-gray-200">
+                            <th scope="row" class="px-3 py-2 font-semibold whitespace-nowrap bg-gray-100 text-gray-900 border-r">12:00 PM - 2:00 PM</th>
+                            <td colspan="7" class="px-3 py-2 text-center italic text-gray-500">Lunch Break / Rest</td>
+                        </tr>
+                        <!-- Classes Block (2:00 PM - 5:00 PM) -->
+                        <tr class="border-b border-gray-200">
+                            <th scope="row" class="px-3 py-2 font-semibold whitespace-nowrap bg-gray-100 text-gray-900 border-r">2:00 PM - 5:00 PM</th>
+                            <td class="px-3 py-2 text-center bg-[#772D8B]/20 text-[#772D8B] font-medium border-r">Classes</td>
+                            <td class="px-3 py-2 text-center bg-[#772D8B]/20 text-[#772D8B] font-medium border-r">Classes/Labs</td>
+                            <td class="px-3 py-2 text-center bg-[#772D8B]/20 text-[#772D8B] font-medium border-r">Classes</td>
+                            <td class="px-3 py-2 text-center bg-[#772D8B]/20 text-[#772D8B] font-medium border-r">Classes/Labs</td>
+                            <td class="px-3 py-2 text-center bg-[#772D8B]/20 text-[#772D8B] font-medium border-r">Classes/Labs</td>
+                            <td class="px-3 py-2 text-center bg-[#00A6A6]/20 text-[#00A6A6] font-medium border-r">Dorm Study (4hrs)</td>
+                            <td class="px-3 py-2 text-center bg-[#00A6A6]/20 text-[#00A6A6] font-medium">Pre-Reading (4hrs)</td>
+                        </tr>
+                        <!-- Break/Dinner (5:00 PM - 7:00 PM) - Adjusted to 2 hours -->
+                        <tr class="border-b border-gray-200">
+                            <th scope="row" class="px-3 py-2 font-semibold whitespace-nowrap bg-gray-100 text-gray-900 border-r">5:00 PM - 7:00 PM</th>
+                            <td colspan="5" class="px-3 py-2 text-center italic text-gray-500 border-r">Dinner / Personal Time</td>
+                            <td class="px-3 py-2 text-center italic text-gray-500 border-r">Dinner Break (2hrs)</td>
+                            <td class="px-3 py-2 text-center bg-[#00A6A6]/20 text-[#00A6A6] font-medium">Plan Week (2hrs)</td>
+                        </tr>
+                        <!-- Evening Study (7:00 PM - 9:00 PM) - Adjusted start time -->
+                        <tr class="border-b border-gray-200">
+                            <th scope="row" class="px-3 py-2 font-semibold whitespace-nowrap bg-gray-100 text-gray-900 border-r">7:00 PM - 9:00 PM</th>
+                            <td class="px-3 py-2 text-center bg-[#00A6A6]/40 text-[#00A6A6] font-bold border-r">Signals & Systems</td>
+                            <td class="px-3 py-2 text-center bg-[#00A6A6]/40 text-[#00A6A6] font-bold border-r">Prep Elect. Lab</td>
+                            <td class="px-3 py-2 text-center bg-[#00A6A6]/40 text-[#00A6A6] font-bold border-r">OOP Assignments</td>
+                            <td class="px-3 py-2 text-center bg-[#00A6A6]/40 text-[#00A6A6] font-bold border-r">Review Workshop</td>
+                            <td class="px-3 py-2 text-center bg-[#F28F38]/40 text-[#F28F38] font-bold border-r">Weekly Review</td>
+                            <td colspan="2" rowspan="2" class="px-3 py-2 text-center bg-[#00A6A6]/40 text-[#00A6A6] font-bold">Library Study (7pm-11pm)</td>
+                        </tr>
+                        <!-- Late Night Study (9:00 PM - 11:00 PM) - Adjusted time -->
+                        <tr>
+                            <th scope="row" class="px-3 py-2 font-semibold whitespace-nowrap bg-gray-100 text-gray-900 border-r">9:00 PM - 11:00 PM</th>
+                            <td class="px-3 py-2 text-center bg-[#00A6A6]/40 text-[#00A6A6] font-bold border-r">Comp. Methods</td>
+                            <td class="px-3 py-2 text-center bg-[#00A6A6]/40 text-[#00A6A6] font-bold border-r">Applied Elect. I</td>
+                            <td class="px-3 py-2 text-center bg-[#00A6A6]/40 text-[#00A6A6] font-bold border-r">Materials & Tech</td>
+                            <td class="px-3 py-2 text-center bg-[#00A6A6]/40 text-[#00A6A6] font-bold border-r">Signals PS</td>
+                            <td class="px-3 py-2 text-center bg-[#F28F38]/40 text-[#F28F38] font-bold border-r">Flexible / Rest</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+        
+        <section class="mb-16">
+            <h2 class="text-3xl font-bold text-center mb-2 text-[#772D8B]">The Daily Grind: A Weekday Flow</h2>
+            <p class="text-center text-gray-600 mb-8 max-w-2xl mx-auto">Weekdays follow a structured pattern, transitioning from lectures and labs to focused evening study sessions designed to reinforce the day's learning.</p>
+            <div class="flex flex-col md:flex-row items-center justify-center space-y-4 md:space-y-0 md:space-x-4 text-center">
+                <div class="bg-white rounded-lg shadow-md p-4 w-48">
+                    <p class="text-2xl">☀️</p>
+                    <p class="font-bold text-lg">Morning</p>
+                    <p class="text-sm text-gray-600">8am-12pm Classes</p>
+                </div>
+                <div class="text-3xl font-bold text-[#F28F38] transform rotate-90 md:rotate-0">→</div>
+                 <div class="bg-white rounded-lg shadow-md p-4 w-48">
+                    <p class="text-2xl">🍽️</p>
+                    <p class="font-bold text-lg">Afternoon</p>
+                    <p class="text-sm text-gray-600">2pm-5pm Classes & Labs</p>
+                </div>
+                <div class="text-3xl font-bold text-[#F28F38] transform rotate-90 md:rotate-0">→</div>
+                 <div class="bg-white rounded-lg shadow-md p-4 w-48">
+                    <p class="text-2xl">🌙</p>
+                    <p class="font-bold text-lg">Evening</p>
+                    <p class="text-sm text-gray-600">7pm-11pm Focused Study</p> <!-- Adjusted time -->
+                </div>
+            </div>
+        </section>
+        
+        <section class="mb-16">
+            <h2 class="text-3xl font-bold text-center mb-2 text-[#772D8B]">The Weekend Strategy</h2>
+            <p class="text-center text-gray-600 mb-8 max-w-2xl mx-auto">The weekend isn't just for rest; it's for consolidation and preparation. Saturday is for deep work on challenging topics, while Sunday is for reflection and planning the week ahead.</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <h3 class="2xl font-bold text-center mb-4">Saturday: Deep Dive</h3>
+                    <ul class="space-y-3 text-gray-700">
+                        <li class="flex items-start"><span class="text-xl mr-3">🧘</span> <div><span class="font-semibold">Morning:</span> Self-care, rest, and personal errands.</div></li>
+                        <li class="flex items-start"><span class="text-xl mr-3">🏠</span> <div><span class="font-semibold">Afternoon:</span> Focused dorm study on the week's most challenging subject.</div></li>
+                        <li class="flex items-start"><span class="text-xl mr-3">📚</span> <div><span class="font-semibold">Evening:</span> Intense, uninterrupted study session at the library (7pm-11pm).</div></li>
+                    </ul>
+                </div>
+                <div class="bg-white rounded-lg shadow-md p-6">
+                    <h3 class="2xl font-bold text-center mb-4">Sunday: Preparation</h3>
+                     <ul class="space-y-3 text-gray-700">
+                        <li class="flex items-start"><span class="text-xl mr-3">⛪</span> <div><span class="font-semibold">Morning:</span> Church and personal reflection time.</div></li>
+                        <li class="flex items-start"><span class="text-xl mr-3">📖</span> <div><span class="font-semibold">Afternoon:</span> Pre-read and prepare for the upcoming week's lectures.</div></li>
+                        <li class="flex items-start"><span class="text-xl mr-3">🗓️</span> <div><span class="font-semibold">Evening:</span> Plan weekly goals and organize study materials (5pm-7pm).</div></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section class="bg-white rounded-lg shadow-md p-6">
+            <h2 class="text-3xl font-bold text-center mb-2 text-[#772D8B]">Key Strategies for Success</h2>
+            <p class="text-center text-gray-600 mb-8 max-w-2xl mx-auto">This schedule is powered by effective study habits. These core strategies ensure that time is used efficiently and knowledge is retained effectively.</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 text-center">
+                <div class="p-4">
+                    <p class="text-4xl mb-2">🔬</p>
+                    <h4 class="text-xl font-bold mb-1">Prioritize Labs</h4>
+                    <p class="text-gray-600">Prepare for practical sessions in advance to maximize hands-on learning time.</p>
+                </div>
+                <div class="p-4">
+                    <p class="text-4xl mb-2">🧠</p>
+                    <h4 class="text-xl font-bold mb-1">Intensive Focus</h4>
+                    <p class="text-gray-600">Dedicate consistent, uninterrupted blocks to math-heavy subjects like Signals & Systems.</p>
+                </div>
+                <div class="p-4">
+                    <p class="text-4xl mb-2">💻</p>
+                    <h4 class="text-xl font-bold mb-1">Practical Application</h4>
+                    <p class="text-gray-600">Allocate specific time for hands-on coding and project work for OOP.</p>
+                </div>
+                 <div class="p-4">
+                    <p class="text-4xl mb-2">🔄</p>
+                    <h4 class="text-xl font-bold mb-1">Weekly Review</h4>
+                    <p class="text-gray-600">Use Friday evenings to consolidate the week's learning and identify weak spots.</p>
+                </div>
+                <div class="p-4">
+                    <p class="text-4xl mb-2">🏞️</p>
+                    <h4 class="text-xl font-bold mb-1">Change Scenery</h4>
+                    <p class="text-gray-600">Switching study locations (dorm to library) can reset focus and boost productivity.</p>
+                </div>
+                 <div class="p-4">
+                    <p class="text-4xl mb-2">🎯</p>
+                    <h4 class="text-xl font-bold mb-1">Plan Ahead</h4>
+                    <p class="text-gray-600">End the weekend by preparing for the next, setting clear goals and expectations.</p>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <script>
+        const wrapLabel = (label) => {
+            const maxLength = 16;
+            if (label.length <= maxLength) {
+                return label;
+            }
+            const words = label.split(' ');
+            const lines = [];
+            let currentLine = '';
+            for (const word of words) {
+                if ((currentLine + ' ' + word).trim().length > maxLength) {
+                    lines.push(currentLine.trim());
+                    currentLine = word;
+                } else {
+                    currentLine = (currentLine + ' ' + word).trim();
+                }
+            }
+            if (currentLine) {
+                lines.push(currentLine.trim());
+            }
+            return lines;
+        };
+        
+        const tooltipTitleCallback = (tooltipItems) => {
+            const item = tooltipItems[0];
+            let label = item.chart.data.labels[item.dataIndex];
+            if (Array.isArray(label)) {
+                return label.join(' ');
+            } else {
+                return label;
+            }
+        };
+        
+        const chartColors = ['#00A6A6', '#772D8B', '#F28F38', '#F2545B', '#A62148', '#34495E'];
+
+        const weeklyCommitmentCtx = document.getElementById('weeklyCommitmentChart').getContext('2d');
+        new Chart(weeklyCommitmentCtx, {
+            type: 'doughnut',
+            data: {
+                labels: ['Self-Study', 'Classes', 'Personal & Rest'],
+                datasets: [{
+                    label: 'Hours per Week',
+                    data: [33, 22, 113],
+                    backgroundColor: [chartColors[0], chartColors[1], chartColors[2]],
+                    borderColor: '#FFFFFF',
+                    borderWidth: 4,
+                    hoverOffset: 4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: {
+                            font: {
+                                size: 14
+                            },
+                            padding: 20
+                        }
+                    },
+                    tooltip: {
+                        callbacks: {
+                           title: tooltipTitleCallback
+                        }
+                    }
+                },
+                cutout: '60%'
+            }
+        });
+        
+        const workloadLabels = [
+            'Signals & Systems',
+            'Applied Electronics',
+            'Object Oriented Programming',
+            'Computational Methods',
+            'Materials & Technology',
+            'Workshop Practice'
+        ];
+
+        const workloadDistributionCtx = document.getElementById('workloadDistributionChart').getContext('2d');
+        new Chart(workloadDistributionCtx, {
+            type: 'bar',
+            data: {
+                labels: workloadLabels.map(wrapLabel),
+                datasets: [{
+                    label: 'Dedicated Evening Study Hours',
+                    data: [4, 4, 2, 2, 2, 2],
+                    backgroundColor: chartColors,
+                    borderColor: chartColors,
+                    borderWidth: 1,
+                    borderRadius: 5
+                }]
+            },
+            options: {
+                indexAxis: 'y',
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        display: false
+                    },
+                    tooltip: {
+                        callbacks: {
+                            title: tooltipTitleCallback
+                        }
+                    }
+                },
+                scales: {
+                    x: {
+                        beginAtZero: true,
+                        title: {
+                            display: true,
+                            text: 'Hours per Week'
+                        },
+                        grid: {
+                            display: false
+                        }
+                    },
+                    y: {
+                        grid: {
+                            display: false
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
